@@ -1,0 +1,40 @@
+---
+interface Props {
+  title?: string;
+  href?: string;
+  variant?: 'default' | 'accent' | 'dark';
+  class?: string;
+}
+
+const { title, href, variant = 'default', class: className = '' } = Astro.props;
+
+const variants = {
+  default: 'bg-surface-2 border-border text-text',
+  accent: 'bg-accent/5 border-accent/20 text-text',
+  dark: 'bg-surface-dark border-border-dark text-text-dark',
+};
+---
+
+<div
+  class:list={[
+    'rounded-(--radius-card) border p-5 md:p-6',
+    variants[variant],
+    className,
+  ]}
+>
+  {title && (
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-1.5 h-1.5 rounded-full bg-accent" />
+      <h4 class="font-display font-medium text-sm">
+        {href ? (
+          <a href={href} class="hover:text-accent transition-colors">
+            {title}
+          </a>
+        ) : title}
+      </h4>
+    </div>
+  )}
+  <div class:list={['text-sm leading-relaxed', variant === 'dark' ? 'text-muted-dark' : 'text-muted']}>
+    <slot />
+  </div>
+</div>

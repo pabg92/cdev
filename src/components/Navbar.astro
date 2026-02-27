@@ -1,0 +1,98 @@
+---
+const currentPath = Astro.url.pathname;
+
+const links = [
+  { href: '/blog', label: 'Blog' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/now', label: 'Now' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-bg/80 border-b border-border/60">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-8 h-16 flex items-center justify-between">
+    <a href="/" class="font-display font-semibold text-lg text-text tracking-tight hover:text-accent transition-colors duration-150">
+      p4blo.dev
+    </a>
+
+    <div class="hidden md:flex items-center gap-1">
+      {links.map(link => (
+        <a
+          href={link.href}
+          class:list={[
+            'px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150',
+            isActive(link.href)
+              ? 'text-accent bg-accent/8'
+              : 'text-muted hover:text-text hover:bg-surface-2/80',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/contact"
+        class="ml-3 px-3.5 py-2 text-sm font-medium text-muted hover:text-text transition-colors duration-150"
+      >
+        Contact
+      </a>
+    </div>
+
+    <!-- Mobile menu button -->
+    <button
+      id="mobile-menu-btn"
+      class="md:hidden p-2 -mr-2 text-muted hover:text-text transition-colors"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path class="menu-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        <path class="menu-close hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border/60 bg-bg/95 backdrop-blur-md">
+    <div class="px-6 py-4 flex flex-col gap-1">
+      {links.map(link => (
+        <a
+          href={link.href}
+          class:list={[
+            'px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+            isActive(link.href)
+              ? 'text-accent bg-accent/8'
+              : 'text-muted hover:text-text hover:bg-surface-2',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/contact"
+        class="mt-2 px-3 py-2.5 text-sm font-medium text-muted hover:text-text transition-colors"
+      >
+        Contact
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const openIcon = btn?.querySelector('.menu-open');
+  const closeIcon = btn?.querySelector('.menu-close');
+
+  btn?.addEventListener('click', () => {
+    const isOpen = menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden');
+    openIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+</script>

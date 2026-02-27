@@ -1,0 +1,311 @@
+1) Brand direction in plain English
+
+Positioning:
+Personal technical portfolio + blog, with credibility signals (Packt technical reviewer, LLM security testing) and a “builder” vibe (projects, write-ups, experiments).
+
+Look & feel (the target “between”):
+
+Greptile side: crisp typography, generous whitespace, soft surfaces, calm confidence.
+
+E2B side: dark hero sections, terminal/code energy, subtle grid/noise, “systems” aesthetic.
+
+Blend: mostly light editorial site, with dark “lab panels” sprinkled in (hero, project cards, code blocks, callouts).
+
+Design rules (so it stays coherent):
+
+Use one accent colour (green) + neutrals.
+
+Avoid rainbow UI. Colour only for emphasis/state.
+
+Keep shapes simple: rounded-2xl, thin borders, soft shadows, clean spacing.
+
+2) Colour palette (tokens you can standardise across sites)
+
+These are pulled from what’s visibly dominant in the screenshots (Greptile’s green family + E2B’s dark base). Use CSS variables so you can theme easily.
+
+Core palette
+
+Neutrals (Light theme)
+
+--bg: #F6F5F3 (warm off-white)
+
+--surface: #FFFFFF
+
+--surface-2: #F0EFEC
+
+--text: #0E1116 (near-black)
+
+--muted: #5B6472
+
+--border: #E3E1DC
+
+Neutrals (Dark theme / “Labs panels”)
+
+--bg-dark: #07090D
+
+--surface-dark: #0D1117
+
+--surface-dark-2: #111827
+
+--text-dark: #E6EAF2
+
+--muted-dark: #98A2B3
+
+--border-dark: #1F2937
+
+Accent green (primary brand)
+
+From the Greptile screenshot, the strongest accent reads close to:
+
+--accent: #1E8F5E (deep green)
+
+--accent-2: #69E9BA (mint highlight)
+
+--accent-3: #0E6B45 (pressed/active)
+
+States (keep subtle)
+
+--success: use accent
+
+--warning: #F5A524 (sparingly)
+
+--danger: #EF4444 (sparingly)
+
+Usage rules
+
+Buttons/links: accent only.
+
+Charts/visuals: neutral-first, accent for the “one thing to notice”.
+
+Dark sections: accent becomes brighter (use --accent-2 for glow lines / small highlights).
+
+3) Typography system (Greptile-like editorial + coder credibility)
+Font stack
+
+Display / headings: Space Grotesk (or Satoshi if you prefer that cleaner modern look)
+
+Body: Inter
+
+Code: JetBrains Mono
+
+Scale (Tailwind-friendly)
+
+H1: 44–56px, tracking -0.02
+
+H2: 32–40px
+
+H3: 24–28px
+
+Body: 16–18px
+
+Small: 14px
+
+Code: 13–14px
+
+Type rules
+
+Headings: tight leading (1.05–1.15)
+
+Body: readable leading (1.55–1.7)
+
+Max line length: 68–78 chars
+
+Use real punctuation and short paragraphs; avoid “marketing fluff”.
+
+4) Layout framework (what to build)
+Grid + spacing
+
+Page max width: 1120px (content), hero can stretch to 1280px
+
+Gutter: 24px mobile, 32px desktop
+
+Vertical rhythm: 80–120px between major sections
+
+Radius: 16px (cards), 24px (hero panels)
+
+Border thickness: 1px
+
+Shadow: subtle, only on hover / elevated cards
+
+Signature visual elements (the “between”)
+
+Hero panel: light page background, but hero uses a dark “labs panel” block behind the headline (E2B energy) with minimal green highlights.
+
+Soft grid/noise: faint background pattern (very low opacity) for texture.
+
+Code + system diagrams: small, crisp, monochrome with accent highlights.
+
+5) Components (build these once, reuse everywhere)
+Navigation
+
+Left: wordmark p4blo.dev
+
+Right: Blog, Projects, About, Now, Contact
+
+One CTA button: Hire / Collaborate or Get in touch
+
+Buttons
+
+Primary: accent fill, dark text for contrast
+
+Secondary: transparent with border
+
+Tertiary: text-only link with underline on hover
+
+Cards
+
+Base card: white surface, 1px border, subtle hover lift
+
+Dark card variant: for “labs” or featured projects
+
+Blog card: title, date, tags, 2-line excerpt
+
+Tag / Badge
+
+Neutral pill with border
+
+Accent pill for “Featured”
+
+Callouts
+
+“Tech reviewer” / “Security testing” credibility blocks with links
+
+Code block styling
+
+Dark background, thin border, faint green prompt line
+
+Support copy button (nice polish)
+
+6) Page structure (p4blo.dev IA)
+Home
+
+Hero
+
+Headline: “Head of AI & Technology. Building practical AI systems.”
+
+Sub: 1–2 lines with credibility (Packt reviewer, LLM security testing)
+
+CTAs: View projects, Read the blog
+
+Featured projects (3)
+
+Latest writing (3–5 posts)
+
+Proof / credibility strip (Packt, Anthropic red team/bounties if you want, key metrics if any)
+
+Contact CTA
+
+Blog index
+
+Filters by tags: AI, Security, MLOps, Kubernetes, Build Logs
+
+Clean list + optional featured post at top
+
+Blog post template
+
+Great typography, reading width, TOC on desktop
+
+“Next/Previous” + related posts
+
+Code blocks, callouts, footnotes supported
+
+Projects
+
+Case-study style pages
+
+Each project has: problem → approach → architecture → screenshots → results → lessons
+
+About / Now
+
+“Now” is great for personality + ongoing work (keeps site fresh)
+
+7) Implementation approach (so Codex builds it correctly)
+Tech stack recommendation (for a blog + portfolio)
+
+Astro (best fit for content + speed) with MDX
+
+Tailwind CSS
+
+Shiki for code highlighting
+
+Optional: React islands only if needed (search, filters)
+
+If you’re already deep in Next.js, then Next.js static export is fine — but Astro will feel cleaner for a blog-first portfolio.
+
+Theming strategy
+
+Use CSS variables on :root + .dark class.
+Also create a “LabsPanel” component that forces dark theme styling even on a light page (this is how you get the E2B vibe without making the whole site dark).
+
+Motion (keep classy)
+
+150–220ms transitions
+
+Slight translate + shadow on hover
+
+Background particles/grids: very subtle (avoid gimmick)
+
+Accessibility baseline
+
+Colour contrast passes WCAG AA
+
+Focus rings visible
+
+Reduced motion support
+
+8) Copy tone guide (so it doesn’t read like AI)
+
+Short sentences.
+
+Fewer adjectives. More specifics.
+
+Prefer “I build / I shipped / I learned” over “passionate about”.
+
+UK English spelling.
+
+9) Paste this into Codex (agent-ready build brief)
+Build p4blo.dev as a fast static site with blog + portfolio.
+
+Tech:
+- Use Astro + Tailwind + MDX.
+- Add Shiki code highlighting.
+- Implement a design system using CSS variables (light theme + dark theme).
+- Add a “LabsPanel” component: dark surface inside the light site (E2B-style sections).
+
+Design direction:
+- Blend Greptile-like editorial cleanliness with E2B-like dark technical panels.
+- Mostly light background with warm off-white (#F6F5F3), crisp typography, generous spacing.
+- Use one brand accent green: #1E8F5E with highlight mint #69E9BA.
+- Rounded corners (cards 16px, hero panels 24px), thin borders, subtle hover shadows.
+
+Typography:
+- Headings: Space Grotesk.
+- Body: Inter.
+- Code: JetBrains Mono.
+- Reading width max 72ch, large whitespace, strong hierarchy.
+
+Tokens (CSS variables):
+Light:
+--bg #F6F5F3, --surface #FFF, --surface-2 #F0EFEC, --text #0E1116, --muted #5B6472, --border #E3E1DC
+Dark panels:
+--bg-dark #07090D, --surface-dark #0D1117, --surface-dark-2 #111827, --text-dark #E6EAF2, --muted-dark #98A2B3, --border-dark #1F2937
+Accent:
+--accent #1E8F5E, --accent-2 #69E9BA, --accent-3 #0E6B45
+
+Pages:
+- Home: hero (with LabsPanel), featured projects (3), latest posts (5), credibility strip, contact CTA.
+- Blog index: list + tag filters.
+- Blog post template: TOC on desktop, excellent typography, code blocks, next/prev.
+- Projects index + project detail case-study template.
+- About + Now + Contact.
+
+Components:
+- Navbar with primary links + one CTA button.
+- Buttons (primary/secondary/tertiary), cards (light + dark), tags/badges, callouts, code blocks, footer.
+- Implement responsive design from mobile-first.
+- Add tasteful background texture: faint grid/noise at very low opacity.
+
+Quality:
+- Lighthouse-friendly, minimal JS.
+- Accessible focus states + reduced motion support.
+- UK English copy placeholders, not American spelling.

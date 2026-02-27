@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════
+   p4blo.dev Design System
+   Greptile editorial × E2B dark labs aesthetic
+   ═══════════════════════════════════════════════ */
+
+/* ── Fonts ──────────────────────────────────── */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/spacegrotesk/v16/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/inter/v18/UcCo3FwrK3iLTcviYwY.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/jetbrainsmono/v21/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxTOlOV.woff2') format('woff2');
+}
+
+/* ── Theme Tokens ───────────────────────────── */
+@theme {
+  /* Light neutrals */
+  --color-bg: #F6F5F3;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F0EFEC;
+  --color-text: #0E1116;
+  --color-muted: #5B6472;
+  --color-border: #E3E1DC;
+
+  /* Dark panel neutrals */
+  --color-bg-dark: #07090D;
+  --color-surface-dark: #0D1117;
+  --color-surface-dark-2: #111827;
+  --color-text-dark: #E6EAF2;
+  --color-muted-dark: #98A2B3;
+  --color-border-dark: #1F2937;
+
+  /* Accent green */
+  --color-accent: #1E8F5E;
+  --color-accent-2: #69E9BA;
+  --color-accent-3: #0E6B45;
+
+  /* States */
+  --color-warning: #F5A524;
+  --color-danger: #EF4444;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing rhythm */
+  --spacing-section: 6rem;
+  --spacing-section-lg: 7.5rem;
+
+  /* Radius */
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(14, 17, 22, 0.04);
+  --shadow-card-hover: 0 8px 24px rgba(14, 17, 22, 0.08);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+}
+
+/* ── Base Styles ────────────────────────────── */
+html {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  min-height: 100dvh;
+}
+
+/* ── Typography ─────────────────────────────── */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+
+  h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+  h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+  h3 { font-size: clamp(1.375rem, 2.5vw, 1.75rem); }
+  h4 { font-size: 1.25rem; }
+
+  p {
+    max-width: 72ch;
+  }
+}
+
+@layer base {
+  a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  a:hover {
+    color: var(--color-accent-3);
+  }
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-accent-2);
+  color: var(--color-text);
+}
+
+/* ── Code ───────────────────────────────────── */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+:not(pre) > code {
+  background: var(--color-surface-2);
+  padding: 0.15em 0.4em;
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-border);
+  font-size: 0.85em;
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  background: var(--color-surface-dark) !important;
+  color: var(--color-text-dark);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  overflow-x: auto;
+  position: relative;
+}
+
+pre::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+  opacity: 0.6;
+}
+
+/* ── Utility: Prose ─────────────────────────── */
+.prose {
+  max-width: 72ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose p {
+  margin-bottom: 1.25rem;
+}
+
+.prose ul, .prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.375rem;
+}
+
+.prose li::marker {
+  color: var(--color-accent);
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1.25rem;
+  color: var(--color-muted);
+  font-style: italic;
+  margin: 1.5rem 0;
+}
+
+.prose img {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+}
+
+.prose pre {
+  margin: 1.5rem 0;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-2);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.prose a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5rem 0;
+}
+
+/* ── Labs Panel (dark sections on light page) ── */
+.labs-panel {
+  background: var(--color-bg-dark);
+  color: var(--color-text-dark);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--color-border-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.labs-panel h1,
+.labs-panel h2,
+.labs-panel h3,
+.labs-panel h4 {
+  color: var(--color-text-dark);
+}
+
+.labs-panel a {
+  color: var(--color-accent-2);
+}
+
+.labs-panel a:hover {
+  color: #ffffff;
+}
+
+.labs-panel .muted {
+  color: var(--color-muted-dark);
+}
+
+/* Subtle grid texture for labs panels */
+.labs-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Noise texture overlay */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Glow line accent */
+.glow-line {
+  position: relative;
+}
+
+.glow-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-2), transparent);
+  opacity: 0.4;
+}
+
+/* ── Page Background Texture ────────────────── */
+.page-texture {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--color-border) 0.5px, transparent 0);
+  background-size: 32px 32px;
+  opacity: 0.3;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── Animations ─────────────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s var(--ease-out) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s var(--ease-out) both;
+}
+
+.delay-1 { animation-delay: 80ms; }
+.delay-2 { animation-delay: 160ms; }
+.delay-3 { animation-delay: 240ms; }
+.delay-4 { animation-delay: 320ms; }
+.delay-5 { animation-delay: 400ms; }

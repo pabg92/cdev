@@ -1,0 +1,72 @@
+---
+import Tag from './Tag.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  tags?: string[];
+  slug: string;
+  featured?: boolean;
+}
+
+const { title, description, tags = [], slug, featured = false } = Astro.props;
+---
+
+<a href={`/projects/${slug}`} class="block group">
+  <article
+    class:list={[
+      'relative overflow-hidden rounded-(--radius-card) border transition-all duration-200',
+      featured
+        ? 'labs-panel labs-grid noise p-6 md:p-8 hover:border-muted-dark/50 hover:shadow-[0_0_24px_rgba(105,233,186,0.06)]'
+        : 'bg-surface border-border p-5 md:p-6 hover:border-muted/30 hover:shadow-(--shadow-card-hover) hover:-translate-y-0.5',
+    ]}
+  >
+    {featured && (
+      <div class="absolute top-4 right-4">
+        <Tag label="Featured" accent />
+      </div>
+    )}
+
+    <div class="flex items-center gap-2 mb-3">
+      <div class:list={['w-2 h-2 rounded-full', featured ? 'bg-accent-2' : 'bg-accent']} />
+      <span class:list={['text-xs font-mono', featured ? 'text-muted-dark' : 'text-muted']}>Project</span>
+    </div>
+
+    <h3
+      class:list={[
+        'font-display font-semibold text-xl mb-2 transition-colors duration-150',
+        featured ? 'text-text-dark group-hover:text-accent-2' : 'text-text group-hover:text-accent',
+      ]}
+    >
+      {title}
+    </h3>
+
+    <p class:list={['text-sm leading-relaxed mb-4 line-clamp-2', featured ? 'text-muted-dark' : 'text-muted']}>
+      {description}
+    </p>
+
+    {tags.length > 0 && (
+      <div class="flex flex-wrap gap-1.5">
+        {tags.map(tag => (
+          <span
+            class:list={[
+              'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border',
+              featured
+                ? 'bg-surface-dark-2/50 text-muted-dark border-border-dark'
+                : 'bg-surface-2 text-muted border-border',
+            ]}
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+
+    <div class:list={['mt-4 text-sm font-medium flex items-center gap-1.5', featured ? 'text-accent-2' : 'text-accent']}>
+      View case study
+      <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </div>
+  </article>
+</a>

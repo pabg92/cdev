@@ -1,0 +1,22 @@
+---
+interface Props {
+  class?: string;
+  withGrid?: boolean;
+  withNoise?: boolean;
+  withGlow?: boolean;
+}
+
+const { class: className = '', withGrid = true, withNoise = true, withGlow = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'labs-panel',
+    withGrid && 'labs-grid',
+    withNoise && 'noise',
+    withGlow && 'glow-line',
+    className,
+  ]}
+>
+  <slot />
+</div>

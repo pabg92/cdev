@@ -1,0 +1,80 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Tag from '../components/Tag.astro';
+import TOC from '../components/TOC.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    date: string;
+    tags?: string[];
+    ogImage?: string;
+  };
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { frontmatter, headings } = Astro.props;
+
+const formattedDate = new Date(frontmatter.date).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description} ogImage={frontmatter.ogImage}>
+  <article class="py-12 md:py-20">
+    <div class="max-w-[1120px] mx-auto px-6 md:px-8">
+
+      <!-- Header -->
+      <header class="max-w-2xl mb-12 animate-fade-up">
+        <div class="flex items-center gap-2 mb-4">
+          <time datetime={frontmatter.date} class="text-sm text-muted font-mono">
+            {formattedDate}
+          </time>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl lg:text-[2.75rem] font-display font-semibold text-text leading-[1.1] mb-4">
+          {frontmatter.title}
+        </h1>
+
+        <p class="text-lg text-muted leading-relaxed">
+          {frontmatter.description}
+        </p>
+
+        {frontmatter.tags && frontmatter.tags.length > 0 && (
+          <div class="flex flex-wrap gap-1.5 mt-5">
+            {frontmatter.tags.map(tag => (
+              <Tag label={tag} />
+            ))}
+          </div>
+        )}
+      </header>
+
+      <!-- Content + TOC grid -->
+      <div class="grid grid-cols-1 xl:grid-cols-[1fr_220px] gap-12 xl:gap-16">
+        <div class="prose animate-fade-up delay-1">
+          <slot />
+        </div>
+
+        <TOC headings={headings} />
+      </div>
+    </div>
+  </article>
+
+  <!-- Navigation -->
+  <div class="max-w-[1120px] mx-auto px-6 md:px-8 mb-20">
+    <div class="border-t border-border pt-8">
+      <a href="/blog" class="text-sm text-muted hover:text-accent transition-colors flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+        </svg>
+        Back to all posts
+      </a>
+    </div>
+  </div>
+
+  <ContactCTA />
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LabsPanel from '../components/LabsPanel.astro';
+---
+
+<BaseLayout title="Now" description="What I'm working on right now. Updated regularly.">
+  <section class="max-w-[1120px] mx-auto px-6 md:px-8 py-12 md:py-20">
+    <div class="max-w-2xl">
+
+      <div class="animate-fade-up">
+        <h1 class="text-3xl md:text-4xl font-display font-semibold text-text mb-2">
+          Now
+        </h1>
+        <p class="text-sm text-muted mb-8">
+          Last updated: February 2026 &middot; <a href="https://nownownow.com/about" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-text">What's a "now" page?</a>
+        </p>
+      </div>
+
+      <div class="prose animate-fade-up delay-1">
+        <h2>Working On</h2>
+
+        <ul>
+          <li>Leading AI & technology strategy at Champions UK. Building internal tools, automating workflows, and deploying LLM-powered systems across the business</li>
+          <li>Developing an automated LLM security scanner. Expanding the attack library and adding CI/CD integration</li>
+          <li>Rebuilding this site (you're looking at it). Astro, Tailwind, MDX</li>
+        </ul>
+
+        <h2>Learning</h2>
+
+        <ul>
+          <li>Diving deeper into agent architectures. Tool use, planning, and memory systems</li>
+          <li>Exploring formal verification approaches for LLM outputs</li>
+          <li>Getting better at technical writing (quantity begets quality)</li>
+        </ul>
+
+        <h2>Reading</h2>
+
+        <ul>
+          <li>Reviewing two upcoming Packt titles on applied LLMs</li>
+          <li>Research papers on prompt injection defences and LLM alignment</li>
+          <li>Simon Willison's blog (consistently the most useful voice in the LLM space)</li>
+        </ul>
+
+        <h2>Outside Work</h2>
+
+        <ul>
+          <li>Based in the UK</li>
+          <li>Cycling when the weather allows</li>
+          <li>Slowly working through my coffee subscription backlog</li>
+        </ul>
+      </div>
+
+      <!-- Status panel -->
+      <div class="mt-12 animate-fade-up delay-2">
+        <LabsPanel class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2 h-2 rounded-full bg-accent-2 animate-pulse" />
+            <span class="text-xs font-mono text-muted-dark uppercase tracking-wider">Status</span>
+          </div>
+          <p class="text-sm text-muted-dark">
+            Available for consulting, technical reviews, and security assessments.
+            <a href="/contact" class="text-accent-2 hover:text-white ml-1">Get in touch &rarr;</a>
+          </p>
+        </LabsPanel>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

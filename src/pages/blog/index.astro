@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import Tag from '../../components/Tag.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const sortedPosts = allPosts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+// Get unique tags
+const allTags = [...new Set(allPosts.flatMap(post => post.data.tags))].sort();
+---
+
+<BaseLayout title="Blog" description="Writing about AI, security, infrastructure, and building things.">
+  <section class="max-w-[1120px] mx-auto px-6 md:px-8 py-12 md:py-20">
+
+    <!-- Header -->
+    <div class="max-w-2xl mb-12 animate-fade-up">
+      <h1 class="text-3xl md:text-4xl font-display font-semibold text-text mb-4">
+        Blog
+      </h1>
+      <p class="text-lg text-muted leading-relaxed">
+        Writing about AI systems, security testing, infrastructure, and the things I build. Short sentences. Fewer adjectives.
+      </p>
+    </div>
+
+    <!-- Tag filters -->
+    <div class="flex flex-wrap gap-2 mb-10 animate-fade-up delay-1" id="tag-filters">
+      <button
+        class="tag-filter active inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-accent/10 text-accent border border-accent/20 cursor-pointer transition-colors"
+        data-tag="all"
+      >
+        All posts
+      </button>
+      {allTags.map(tag => (
+        <button
+          class="tag-filter inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-surface-2 text-muted border border-border hover:border-accent/20 hover:text-accent cursor-pointer transition-colors"
+          data-tag={tag}
+        >
+          {tag}
+        </button>
+      ))}
+    </div>
+
+    <!-- Posts grid -->
+    <div class="grid md:grid-cols-2 gap-4 md:gap-5" id="posts-grid">
+      {sortedPosts.map((post, i) => (
+        <div class:list={['animate-fade-up post-item', `delay-${Math.min(i + 1, 5)}`]} data-tags={post.data.tags.join(',')}>
+          <BlogCard
+            title={post.data.title}
+            date={post.data.date}
+            description={post.data.description}
+            tags={post.data.tags}
+            slug={post.id}
+            featured={post.data.featured}
+          />
+        </div>
+      ))}
+    </div>
+
+  </section>
+</BaseLayout>
+
+<script>
+  const filters = document.querySelectorAll('.tag-filter');
+  const posts = document.querySelectorAll('.post-item');
+
+  filters.forEach(filter => {
+    filter.addEventListener('click', () => {
+      const tag = filter.getAttribute('data-tag');
+
+      // Update active state
+      filters.forEach(f => {
+        f.classList.remove('active', 'bg-accent/10', 'text-accent', 'border-accent/20');
+        f.classList.add('bg-surface-2', 'text-muted', 'border-border');
+      });
+      filter.classList.add('active', 'bg-accent/10', 'text-accent', 'border-accent/20');
+      filter.classList.remove('bg-surface-2', 'text-muted', 'border-border');
+
+      // Filter posts
+      posts.forEach(post => {
+        const postTags = post.getAttribute('data-tags') || '';
+        if (tag === 'all' || postTags.includes(tag!)) {
+          (post as HTMLElement).style.display = '';
+        } else {
+          (post as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

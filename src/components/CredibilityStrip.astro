@@ -1,0 +1,39 @@
+---
+const credentials = [
+  {
+    label: 'Packt Technical Reviewer',
+    description: 'Reviewed AI/ML titles for Packt Publishing',
+    icon: '01',
+  },
+  {
+    label: 'LLM Security Testing',
+    description: 'Red-teaming and vulnerability assessment for language models',
+    icon: '02',
+  },
+  {
+    label: 'Production AI Systems',
+    description: 'Designing and deploying AI at scale in enterprise environments',
+    icon: '03',
+  },
+];
+---
+
+<section class="max-w-[1120px] mx-auto px-6 md:px-8">
+  <div class="grid md:grid-cols-3 gap-4 md:gap-6">
+    {credentials.map((cred) => (
+      <div class="flex gap-4 p-5 rounded-(--radius-card) border border-border bg-surface/50 group hover:border-accent/20 transition-colors duration-200">
+        <div class="shrink-0 w-10 h-10 rounded-lg bg-accent/8 flex items-center justify-center font-mono text-sm text-accent font-semibold">
+          {cred.icon}
+        </div>
+        <div>
+          <h3 class="font-display font-medium text-sm text-text mb-1">
+            {cred.label}
+          </h3>
+          <p class="text-xs text-muted leading-relaxed">
+            {cred.description}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
